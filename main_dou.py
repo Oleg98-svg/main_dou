@@ -1,7 +1,8 @@
-﻿# main_dou_with_linkedin.py
+# main_dou.py (env-ready)
 import asyncio
 import html
 import logging
+import os
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Tuple
 from urllib.parse import urlencode
@@ -18,19 +19,24 @@ from aiogram.utils.keyboard import InlineKeyboardBuilder
 import aiohttp
 import feedparser
 
+# Load environment variables
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except Exception:
+    # dotenv is optional in production (when env vars are injected by the platform)
+    pass
+
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
 
-# 👉 токен бота
-BOT_TOKEN = "8412492479:AAGOPsrB-VIpz0d87n_6q9FJOoEjcddwyGk"
-if not BOT_TOKEN or BOT_TOKEN.strip() == "PASTE_YOUR_BOT_TOKEN_HERE":
-    raise RuntimeError("BOT_TOKEN пуст — вставь токен в код")
+# --- Configuration from environment (.env) ---
+BOT_TOKEN = os.getenv("BOT_TOKEN", "PLACEHOLDER_TOKEN")
+OWNER_NAME = os.getenv("OWNER_NAME", "Author Name")
+OWNER_URL = os.getenv("OWNER_URL", "https://example.com")
+ALLOW_RU = os.getenv("ALLOW_RU", "true").strip().lower() in ("1", "true", "yes", "y")
 
-# 👉 ссылка на автора (LinkedIn)
-OWNER_NAME = "Oleh Sytnyk"
-OWNER_URL = "https://www.linkedin.com/in/oleh-sytnyk/"
-
-# --- Toggle: разрешить вакансии из РФ (если True — не фильтруем по РФ) ---
-ALLOW_RU = True
+if not BOT_TOKEN or BOT_TOKEN == "PLACEHOLDER_TOKEN":
+    raise RuntimeError("BOT_TOKEN is not set. Create a .env with BOT_TOKEN=... or set it in your environment.")
 
 # ---------- Domain ----------
 COUNTRIES: List[Tuple[str, str]] = [
