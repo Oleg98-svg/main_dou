@@ -1,0 +1,4 @@
+BOT_TOKEN=YOUR_TELEGRAM_BOT_TOKEN
+OWNER_NAME=Your Name
+OWNER_URL=https://example.com
+ALLOW_RU=true
